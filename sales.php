@@ -1,0 +1,104 @@
+<?php include 'includes/header.php'; ?>
+<?php include 'includes/sidebar.php'; ?>
+<?php include 'includes/topbar.php'; ?>
+
+<!-- Sales Page -->
+<div class="page" id="sales-page">
+    <div class="page-header">
+        <h2><i class="bi bi-bag-check"></i> Sales</h2>
+    </div>
+    <div class="row g-3">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header">
+                    <h5>New Sale</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Select Customer *</label>
+                            <select class="form-select" id="saleCustomer" required>
+                                <option value="">Choose...</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Sale Date</label>
+                            <input type="date" class="form-control" id="saleDate">
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h6>Sale Items</h6>
+                    </div>
+                    <div id="saleItemsContainer"></div>
+                    <div class="mt-2">
+                        <button class="btn btn-sm btn-success" onclick="addSaleItem()"><i class="bi bi-plus"></i> Add
+                            Item</button>
+                    </div>
+                    <hr>
+                    <div id="saleBalanceSection" style="display:none;">
+                        <div class="card mb-3" style="background-color: #f8f9fa; border: 1px solid #dee2e6;">
+                            <div class="card-body">
+                                <div class="row mb-2">
+                                    <div class="col-6"><strong>Total Amount (Current Sale):</strong></div>
+                                    <div class="col-6 text-end">
+                                        <h5 id="saleCurrentTotal">₹0.00</h5>
+                                    </div>
+                                </div>
+                                <div class="row mb-2">
+                                    <div class="col-6"><strong>Previous Balance:</strong></div>
+                                    <div class="col-6 text-end">
+                                        <h5 class="text-danger" id="salePreviousBalance">₹0.00</h5>
+                                    </div>
+                                </div>
+                                <hr>
+                                <div class="row mb-3">
+                                    <div class="col-6"><strong>Grand Total:</strong></div>
+                                    <div class="col-6 text-end">
+                                        <h4 class="text-primary" id="saleGrandTotal">₹0.00</h4>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mt-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Amount Paid</label>
+                            <input type="number" class="form-control" id="saleAmountReceived" value="0" min="0"
+                                step="0.01" oninput="calculateSaleCredit()">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">New Balance</label>
+                            <input type="number" class="form-control" id="saleCreditAmount" value="0" readonly>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <button class="btn btn-primary btn-lg" onclick="saveSale()"><i class="bi bi-save"></i>
+                            Save Sale</button>
+                        <button class="btn btn-secondary btn-lg" onclick="resetSaleForm()"><i
+                                class="bi bi-arrow-counterclockwise"></i> Reset</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Recent Sales</h5>
+                </div>
+                <div class="card-body">
+                    <div id="recentSalesList" class="history-list"></div>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+
+    <script>
+        window.addEventListener('load', function () {
+            if (window.showPage) showPage('sales');
+        });
+    </script>
+
+    <?php include 'includes/footer.php'; ?>

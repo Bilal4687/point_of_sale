@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quality Dairy - Inventory &amp; Sales Management</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h4 style="color: white;"><i class="bi bi-shop" style="margin-right: 10px;"></i>Quality Dairy</h4>
+            <button class="btn-close-sidebar d-lg-none" onclick="toggleSidebar()">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="#" onclick="showPage('dashboard')" class="active" data-page="dashboard">
+                    <i class="bi bi-speedometer2"></i> Dashboard
+                </a></li>
+            <li><a href="#" onclick="showPage('products')" data-page="products">
+                    <i class="bi bi-box-seam"></i> Products
+                </a></li>
+            <li><a href="#" onclick="showPage('wholesalers')" data-page="wholesalers">
+                    <i class="bi bi-truck"></i> Wholesalers
+                </a></li>
+            <li><a href="#" onclick="showPage('customers')" data-page="customers">
+                    <i class="bi bi-people"></i> Customers
+                </a></li>
+            <li><a href="#" onclick="showPage('purchase')" data-page="purchase">
+                    <i class="bi bi-cart-plus"></i> Purchase
+                </a></li>
+            <li><a href="#" onclick="showPage('sales')" data-page="sales">
+                    <i class="bi bi-bag-check"></i> Sales
+                </a></li>
+            <li><a href="#" onclick="showPage('credits')" data-page="credits">
+                    <i class="bi bi-credit-card"></i> Credits
+                </a></li>
+            <li><a href="#" onclick="showPage('stock')" data-page="stock">
+                    <i class="bi bi-boxes"></i> Stock
+                </a></li>
+            <li><a href="#" onclick="showPage('reports')" data-page="reports">
+                    <i class="bi bi-graph-up"></i> Reports
+                </a></li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content" id="mainContent">
+        <!-- Top Bar -->
+        <div class="top-bar">
+            <button class="btn-toggle-sidebar" onclick="toggleSidebar()">
+                <i class="bi bi-list"></i>
+            </button>
+            <div class="top-bar-right">
+                <span class="text-muted"><i class="bi bi-calendar3"></i> <span id="currentDate"></span></span>
+            </div>
+        </div>
+
+        <!-- Dashboard Page -->
+        <div class="page" id="dashboard-page">
+            <div class="page-header">
+                <h2><i class="bi bi-speedometer2"></i> Dashboard</h2>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions mb-4">
+                <button class="btn btn-primary" onclick="showPage('sales')"><i class="bi bi-bag-check"></i> New
+                    Sale</button>
+                <button class="btn btn-success" onclick="showPage('purchase')"><i class="bi bi-cart-plus"></i> New
+                    Purchase</button>
+                <button class="btn btn-info" onclick="showPage('credits')"><i class="bi bi-credit-card"></i> Manage
+                    Credits</button>
+                <button class="btn btn-secondary" onclick="showKeyboardShortcuts()"><i class="bi bi-keyboard"></i>
+                    Shortcuts (?)</button>
+            </div>
+
+            <!-- Metrics Cards -->
+            <div class="row g-3 mb-4">
+                <div class="col-md-3 col-sm-6">
+                    <div class="metric-card card-primary">
+                        <div class="metric-icon"><i class="bi bi-cash-stack"></i></div>
+                        <div class="metric-content">
+                            <h6>Today's Sales</h6>
+                            <h3 id="todaySales">₹0</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="metric-card card-success">
+                        <div class="metric-icon"><i class="bi bi-graph-up-arrow"></i></div>
+                        <div class="metric-content">
+                            <h6>Today's Profit</h6>
+                            <h3 id="todayProfit">₹0</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="metric-card card-warning">
+                        <div class="metric-icon"><i class="bi bi-boxes"></i></div>
+                        <div class="metric-content">
+                            <h6>Inventory Value</h6>
+                            <h3 id="inventoryValue">₹0</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="metric-card card-danger">
+                        <div class="metric-icon"><i class="bi bi-exclamation-triangle"></i></div>
+                        <div class="metric-content">
+                            <h6>Customer Credits</h6>
+                            <h3 id="totalCustomerCredits">₹0</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-lg-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5><i class="bi bi-clock-history"></i> Recent Transactions</h5>
+                        </div>
+                        <div class="card-body">
+                            <div id="recentTransactions" class="transaction-list"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5><i class="bi bi-exclamation-circle"></i> Low Stock Alerts</h5>
+                        </div>
+                        <div class="card-body">
+                            <div id="lowStockAlerts" class="alert-list"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Products Page -->
+        <div class="page" id="products-page" style="display:none;">
+            <div class="page-header">
+                <h2><i class="bi bi-box-seam"></i> Products</h2>
+                <button class="btn btn-primary" onclick="showAddProductModal()"><i class="bi bi-plus-circle"></i> Add
+                    Product</button>
+            </div>
+            <div class="card">
+                <div class="card-body">
+                    <!-- Filters Section -->
+                    <div class="filters-section mb-4">
+                        <div class="row g-2 mb-3">
+                            <div class="col-md-4">
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-search"></i></span>
+                                    <input type="text" class="form-control" id="productSearch"
+                                        placeholder="Search products...">
+                                    <button class="btn btn-outline-secondary" id="clearSearch" type="button">
+                                        <i class="bi bi-x"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <select class="form-select" id="categoryFilter">
+                                    <option value="">All Categories</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2">
+                                <select class="form-select" id="statusFilter">
+                                    <option value="">All Status</option>
+                                    <option value="Active">Active</option>
+                                    <option value="Inactive">Inactive</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2">
+                                <select class="form-select" id="stockFilter">
+                                    <option value="">All Stock</option>
+                                    <option value="instock">In Stock</option>
+                                    <option value="lowstock">Low Stock</option>
+                                    <option value="outofstock">Out of Stock</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2">
+                                <button class="btn btn-outline-secondary w-100" id="clearFilters" type="button">
+                                    <i class="bi bi-arrow-counterclockwise"></i> Clear
+                                </button>
+                            </div>
+                        </div>
+                        <div>
+                            <small class="text-muted" id="filterCount">Showing all products</small>
+                        </div>
+                    </div>
+                    <!-- End Filters Section -->
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Category</th>
+                                    <th>Base Price</th>
+                                    <th>Unit</th>
+                                    <th>Stock</th>
+                                    <th>Min Stock</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="productsTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Wholesalers Page -->
+        <div class="page" id="wholesalers-page" style="display:none;">
+            <div class="page-header">
+                <h2><i class="bi bi-truck"></i> Wholesalers</h2>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-success" onclick="exportToCSV('wholesalers')"><i
+                            class="bi bi-file-earmark-spreadsheet"></i> Export</button>
+                    <button class="btn btn-primary" onclick="showAddWholesalerModal()"><i class="bi bi-plus-circle"></i>
+                        Add Wholesaler</button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-body">
+                    <!-- Filters Section -->
+                    <div class="filters-section mb-4">
+                        <div class="row g-2 mb-3">
+                            <div class="col-md-6">
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-search"></i></span>
+                                    <input type="text" class="form-control" id="wholesalerSearch"
+                                        placeholder="Search wholesalers...">
+                                    <button class="btn btn-outline-secondary" id="clearWholesalerSearch" type="button">
+                                        <i class="bi bi-x"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <select class="form-select" id="wholesalerCreditFilter">
+                                    <option value="">All Credits</option>
+                                    <option value="hasCredit">Has Credit</option>
+                                    <option value="noCredit">No Credit</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <button class="btn btn-outline-secondary w-100" id="clearWholesalerFilters"
+                                    type="button">
+                                    <i class="bi bi-arrow-counterclockwise"></i> Clear
+                                </button>
+                            </div>
+                        </div>
+                        <div>
+                            <small class="text-muted" id="wholesalerFilterCount">Showing all wholesalers</small>
+                        </div>
+                    </div>
+                    <!-- End Filters Section -->
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Business Name</th>
+                                    <th>Contact Person</th>
+                                    <th>Phone</th>
+                                    <th>Address</th>
+                                    <th>Credit Balance</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="wholesalersTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Customers Page -->
+        <div class="page" id="customers-page" style="display:none;">
+            <div class="page-header">
+                <h2><i class="bi bi-people"></i> Customers</h2>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-success" onclick="exportToCSV('customers')"><i
+                            class="bi bi-file-earmark-spreadsheet"></i> Export</button>
+                    <button class="btn btn-primary" onclick="showAddCustomerModal()"><i class="bi bi-plus-circle"></i>
+                        Add Customer</button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-body">
+                    <!-- Filters Section -->
+                    <div class="filters-section mb-4">
+                        <div class="row g-2 mb-3">
+                            <div class="col-md-4">
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-search"></i></span>
+                                    <input type="text" class="form-control" id="customerSearch"
+                                        placeholder="Search customers...">
+                                    <button class="btn btn-outline-secondary" id="clearCustomerSearch" type="button">
+                                        <i class="bi bi-x"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <select class="form-select" id="customerTypeFilter">
+                                    <option value="">All Types</option>
+                                    <option value="Restaurant">Restaurant</option>
+                                    <option value="Canteen">Canteen</option>
+                                    <option value="Shop">Shop</option>
+                                    <option value="Hotel">Hotel</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <select class="form-select" id="customerCreditFilter">
+                                    <option value="">All Credits</option>
+                                    <option value="hasCredit">Has Credit</option>
+                                    <option value="noCredit">No Credit</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2">
+                                <button class="btn btn-outline-secondary w-100" id="clearCustomerFilters" type="button">
+                                    <i class="bi bi-arrow-counterclockwise"></i> Clear
+                                </button>
+                            </div>
+                        </div>
+                        <div>
+                            <small class="text-muted" id="customerFilterCount">Showing all customers</small>
+                        </div>
+                    </div>
+                    <!-- End Filters Section -->
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Business Name</th>
+                                    <th>Contact Person</th>
+                                    <th>Phone</th>
+                                    <th>Type</th>
+                                    <th>Credit Balance</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="customersTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Purchase Page -->
+        <div class="page" id="purchase-page" style="display:none;">
+            <div class="page-header">
+                <h2><i class="bi bi-cart-plus"></i> Purchase</h2>
+            </div>
+            <div class="row g-3">
+                <div class="col-lg-8">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5>New Purchase</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Select Wholesaler *</label>
+                                    <select class="form-select" id="purchaseWholesaler" required>
+                                        <option value="">Choose...</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Purchase Date</label>
+                                    <input type="date" class="form-control" id="purchaseDate">
+                                </div>
+                            </div>
+                            <hr>
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h6>Purchase Items</h6>
+                                <button class="btn btn-sm btn-success" onclick="addPurchaseItem()"><i
+                                        class="bi bi-plus"></i> Add Item</button>
+                            </div>
+                            <div id="purchaseItemsContainer"></div>
+                            <hr>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h5>Total Amount: <span id="purchaseTotalAmount">₹0.00</span></h5>
+                                </div>
+                            </div>
+                            <div class="row mt-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Amount Paid</label>
+                                    <input type="number" class="form-control" id="purchaseAmountPaid" value="0" min="0"
+                                        step="0.01" oninput="calculatePurchaseCredit()">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Credit Amount</label>
+                                    <input type="number" class="form-control" id="purchaseCreditAmount" value="0"
+                                        readonly>
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                <button class="btn btn-primary btn-lg" onclick="savePurchase()"><i
+                                        class="bi bi-save"></i> Save Purchase</button>
+                                <button class="btn btn-secondary btn-lg" onclick="resetPurchaseForm()"><i
+                                        class="bi bi-arrow-counterclockwise"></i> Reset</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5>Recent Purchases</h5>
+                        </div>
+                        <div class="card-body">
+                            <div id="recentPurchasesList" class="history-list"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sales Page -->
+        <div class="page" id="sales-page" style="display:none;">
+            <div class="page-header">
+                <h2><i class="bi bi-bag-check"></i> Sales</h2>
+            </div>
+            <div class="row g-3">
+                <div class="col-lg-8">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5>New Sale</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Select Customer *</label>
+                                    <select class="form-select" id="saleCustomer" required>
+                                        <option value="">Choose...</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Sale Date</label>
+                                    <input type="date" class="form-control" id="saleDate">
+                                </div>
+                            </div>
+                            <hr>
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h6>Sale Items</h6>
+                                <button class="btn btn-sm btn-success" onclick="addSaleItem()"><i
+                                        class="bi bi-plus"></i> Add Item</button>
+                            </div>
+                            <div id="saleItemsContainer"></div>
+                            <hr>
+                            <div id="saleBalanceSection" style="display:none;">
+                                <div class="card mb-3" style="background-color: #f8f9fa; border: 1px solid #dee2e6;">
+                                    <div class="card-body">
+                                        <div class="row mb-2">
+                                            <div class="col-6"><strong>Total Amount (Current Sale):</strong></div>
+                                            <div class="col-6 text-end">
+                                                <h5 id="saleCurrentTotal">₹0.00</h5>
+                                            </div>
+                                        </div>
+                                        <div class="row mb-2">
+                                            <div class="col-6"><strong>Previous Balance:</strong></div>
+                                            <div class="col-6 text-end">
+                                                <h5 class="text-danger" id="salePreviousBalance">₹0.00</h5>
+                                            </div>
+                                        </div>
+                                        <hr>
+                                        <div class="row mb-3">
+                                            <div class="col-6"><strong>Grand Total:</strong></div>
+                                            <div class="col-6 text-end">
+                                                <h4 class="text-primary" id="saleGrandTotal">₹0.00</h4>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mt-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Amount Paid</label>
+                                    <input type="number" class="form-control" id="saleAmountReceived" value="0" min="0"
+                                        step="0.01" oninput="calculateSaleCredit()">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">New Balance</label>
+                                    <input type="number" class="form-control" id="saleCreditAmount" value="0" readonly>
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                <button class="btn btn-primary btn-lg" onclick="saveSale()"><i class="bi bi-save"></i>
+                                    Save Sale</button>
+                                <button class="btn btn-secondary btn-lg" onclick="resetSaleForm()"><i
+                                        class="bi bi-arrow-counterclockwise"></i> Reset</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5>Recent Sales</h5>
+                        </div>
+                        <div class="card-body">
+                            <div id="recentSalesList" class="history-list"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Credits Page -->
+        <div class="page" id="credits-page" style="display:none;">
+            <div class="page-header">
+                <h2><i class="bi bi-credit-card"></i> Credits Management</h2>
+            </div>
+            <ul class="nav nav-tabs mb-3" role="tablist">
+                <li class="nav-item">
+                    <a class="nav-link active" data-bs-toggle="tab" href="#customerCreditsTab">Customer Credits</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-bs-toggle="tab" href="#wholesalerCreditsTab">Wholesaler Credits</a>
+                </li>
+            </ul>
+            <div class="tab-content">
+                <div class="tab-pane fade show active" id="customerCreditsTab">
+                    <div class="row g-3">
+                        <div class="col-lg-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h6>Customers with Credits</h6>
+                                </div>
+                                <div class="card-body p-0">
+                                    <div id="customerCreditsList" class="credit-list"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-8">
+                            <div class="card">
+                                <div class="card-header d-flex justify-content-between align-items-center">
+                                    <h6 id="selectedCustomerName">Select a customer</h6>
+                                    <button class="btn btn-sm btn-success" onclick="showAddCustomerPaymentModal()"
+                                        id="btnAddCustomerPayment" style="display:none;">
+                                        <i class="bi bi-plus-circle"></i> Add Payment
+                                    </button>
+                                </div>
+                                <div class="card-body">
+                                    <div id="customerCreditLedger" class="ledger-container"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="wholesalerCreditsTab">
+                    <div class="row g-3">
+                        <div class="col-lg-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h6>Wholesalers with Credits</h6>
+                                </div>
+                                <div class="card-body p-0">
+                                    <div id="wholesalerCreditsList" class="credit-list"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-8">
+                            <div class="card">
+                                <div class="card-header d-flex justify-content-between align-items-center">
+                                    <h6 id="selectedWholesalerName">Select a wholesaler</h6>
+                                    <button class="btn btn-sm btn-success" onclick="showAddWholesalerPaymentModal()"
+                                        id="btnAddWholesalerPayment" style="display:none;">
+                                        <i class="bi bi-plus-circle"></i> Add Payment
+                                    </button>
+                                </div>
+                                <div class="card-body">
+                                    <div id="wholesalerCreditLedger" class="ledger-container"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stock Page -->
+        <div class="page" id="stock-page" style="display:none;">
+            <div class="page-header">
+                <h2><i class="bi bi-boxes"></i> Stock Management</h2>
+                <button class="btn btn-success" onclick="exportToCSV('stock')"><i
+                        class="bi bi-file-earmark-spreadsheet"></i> Export</button>
+            </div>
+            <div class="card">
+                <div class="card-body">
+                    <!-- Filters Section -->
+                    <div class="filters-section mb-4">
+                        <div class="row g-2 mb-3">
+                            <div class="col-md-6">
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="bi bi-search"></i></span>
+                                    <input type="text" class="form-control" id="stockSearch"
+                                        placeholder="Search products...">
+                                    <button class="btn btn-outline-secondary" id="clearStockSearch" type="button">
+                                        <i class="bi bi-x"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <select class="form-select" id="stockLevelFilter">
+                                    <option value="">All Stock Levels</option>
+                                    <option value="critical">Critical (Out of Stock)</option>
+                                    <option value="low">Low Stock</option>
+                                    <option value="good">Good Stock</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <button class="btn btn-outline-secondary w-100" id="clearStockFilters" type="button">
+                                    <i class="bi bi-arrow-counterclockwise"></i> Clear
+                                </button>
+                            </div>
+                        </div>
+                        <div>
+                            <small class="text-muted" id="stockFilterCount">Showing all products</small>
+                        </div>
+                    </div>
+                    <!-- End Filters Section -->
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Product Name</th>
+                                    <th>Category</th>
+                                    <th>Current Stock</th>
+                                    <th>Min Stock</th>
+                                    <th>Unit</th>
+                                    <th>Stock Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="stockTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reports Page -->
+        <div class="page" id="reports-page" style="display:none;">
+            <div class="page-header">
+                <h2><i class="bi bi-graph-up"></i> Reports &amp; Profit Analysis</h2>
+                <button class="btn btn-success" onclick="exportToCSV('report')"><i
+                        class="bi bi-file-earmark-spreadsheet"></i> Export Report</button>
+            </div>
+            <div class="card mb-3">
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            <label class="form-label">From Date</label>
+                            <input type="date" class="form-control" id="reportFromDate">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">To Date</label>
+                            <input type="date" class="form-control" id="reportToDate">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Quick Select</label>
+                            <select class="form-select" id="reportQuickSelect"
+                                onchange="applyQuickDateRange(this.value)">
+                                <option value="">Custom Range</option>
+                                <option value="today">Today</option>
+                                <option value="yesterday">Yesterday</option>
+                                <option value="thisweek">This Week</option>
+                                <option value="lastweek">Last Week</option>
+                                <option value="thismonth">This Month</option>
+                                <option value="lastmonth">Last Month</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">&nbsp;</label>
+                            <button class="btn btn-primary w-100" onclick="generateReport()"><i
+                                    class="bi bi-search"></i> Generate Report</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-3 mb-4">
+                <div class="col-md-3">
+                    <div class="metric-card card-primary">
+                        <div class="metric-content">
+                            <h6>Total Sales</h6>
+                            <h3 id="reportTotalSales">₹0</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="metric-card card-warning">
+                        <div class="metric-content">
+                            <h6>Cost of Sold Items</h6>
+                            <h3 id="reportTotalPurchase">₹0</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="metric-card card-success">
+                        <div class="metric-content">
+                            <h6>Gross Profit</h6>
+                            <h3 id="reportGrossProfit">₹0</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="metric-card card-info">
+                        <div class="metric-content">
+                            <h6>Profit Margin</h6>
+                            <h3 id="reportProfitMargin">0%</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-lg-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5>Sales Breakdown</h5>
+                        </div>
+                        <div class="card-body">
+                            <div id="salesBreakdown"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5>Top Products</h5>
+                        </div>
+                        <div class="card-body">
+                            <div id="topProducts"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+
+    <!-- Product Modal -->
+    <div class="modal fade" id="productModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="productModalTitle">Add Product</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="productId">
+                    <div class="mb-3">
+                        <label class="form-label">Product Name *</label>
+                        <input type="text" class="form-control" id="productName" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Category</label>
+                        <input type="text" class="form-control" id="productCategory"
+                            placeholder="e.g., Dairy, Groceries">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Description</label>
+                        <textarea class="form-control" id="productDescription" rows="2"></textarea>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Base Price *</label>
+                            <input type="number" class="form-control" id="productBasePrice" step="0.01" min="0"
+                                required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Unit *</label>
+                            <select class="form-select" id="productUnit" required>
+                                <option value="kg">kg</option>
+                                <option value="gram">gram</option>
+                                <option value="liter">liter</option>
+                                <option value="ml">ml</option>
+                                <option value="piece">piece</option>
+                                <option value="dozen">dozen</option>
+                                <option value="box">box</option>
+                                <option value="packet">packet</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Minimum Stock Level</label>
+                            <input type="number" class="form-control" id="productMinStock" step="0.01" min="0"
+                                value="0">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Initial Stock</label>
+                            <input type="number" class="form-control" id="productCurrentStock" step="0.01" min="0"
+                                value="0">
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Status</label>
+                        <select class="form-select" id="productStatus">
+                            <option value="Active">Active</option>
+                            <option value="Inactive">Inactive</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="saveProduct()">Save Product</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Wholesaler Modal -->
+    <div class="modal fade" id="wholesalerModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="wholesalerModalTitle">Add Wholesaler</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="wholesalerId">
+                    <div class="mb-3">
+                        <label class="form-label">Business Name *</label>
+                        <input type="text" class="form-control" id="wholesalerBusinessName" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Contact Person</label>
+                        <input type="text" class="form-control" id="wholesalerContactPerson">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Phone *</label>
+                        <input type="tel" class="form-control" id="wholesalerPhone" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" id="wholesalerEmail">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Address</label>
+                        <textarea class="form-control" id="wholesalerAddress" rows="2"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="saveWholesaler()">Save Wholesaler</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Customer Modal -->
+    <div class="modal fade" id="customerModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="customerModalTitle">Add Customer</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="customerId">
+                    <div class="mb-3">
+                        <label class="form-label">Business Name *</label>
+                        <input type="text" class="form-control" id="customerBusinessName" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Contact Person</label>
+                        <input type="text" class="form-control" id="customerContactPerson">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Phone *</label>
+                        <input type="tel" class="form-control" id="customerPhone" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" id="customerEmail">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Customer Type</label>
+                        <select class="form-select" id="customerType">
+                            <option value="Restaurant">Restaurant</option>
+                            <option value="Canteen">Canteen</option>
+                            <option value="Shop">Shop</option>
+                            <option value="Hotel">Hotel</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Address</label>
+                        <textarea class="form-control" id="customerAddress" rows="2"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="saveCustomer()">Save Customer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Customer Pricing Modal -->
+    <div class="modal fade" id="customerPricingModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Customer Pricing - <span id="pricingCustomerName"></span></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="pricingCustomerId">
+                    <div id="customerPricingList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div class="modal fade" id="paymentModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="paymentModalTitle">Add Payment</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="paymentType">
+                    <input type="hidden" id="paymentEntityId">
+                    <div class="mb-3">
+                        <label class="form-label">Payment Amount *</label>
+                        <input type="number" class="form-control" id="paymentAmount" step="0.01" min="0" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Payment Date</label>
+                        <input type="date" class="form-control" id="paymentDate">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Note</label>
+                        <textarea class="form-control" id="paymentNote" rows="2"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="savePayment()">Save Payment</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Invoice Modal -->
+    <div class="modal fade" id="invoiceModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Invoice</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="invoiceContent"></div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" onclick="printInvoice()"><i class="bi bi-printer"></i>
+                        Print</button>
+                    <button type="button" class="btn btn-info text-white" onclick="downloadInvoiceImage()">
+                        <i class="bi bi-download"></i> Download Image
+                    </button>
+                    <button type="button" class="btn btn-success" onclick="shareInvoiceOnWhatsApp()">
+                        <i class="bi bi-whatsapp"></i> Share on WhatsApp
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stock Adjustment Modal -->
+    <div class="modal fade" id="stockAdjustmentModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Stock Adjustment</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="adjustmentProductId">
+                    <div class="mb-3">
+                        <label class="form-label">Product</label>
+                        <input type="text" class="form-control" id="adjustmentProductName" readonly>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Current Stock</label>
+                        <input type="text" class="form-control" id="adjustmentCurrentStock" readonly>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">New Stock Quantity *</label>
+                        <input type="number" class="form-control" id="adjustmentNewStock" step="0.01" min="0" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Reason</label>
+                        <textarea class="form-control" id="adjustmentReason" rows="2"
+                            placeholder="e.g., Damaged goods, inventory correction"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="saveStockAdjustment()">Save
+                        Adjustment</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Keyboard Shortcuts Modal -->
+    <div class="modal fade" id="keyboardShortcutsModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Keyboard Shortcuts</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <h6>Navigation</h6>
+                    <div class="shortcut-list">
+                        <div class="shortcut-item"><kbd>Alt</kbd> + <kbd>D</kbd> Dashboard</div>
+                        <div class="shortcut-item"><kbd>Alt</kbd> + <kbd>P</kbd> Products</div>
+                        <div class="shortcut-item"><kbd>Alt</kbd> + <kbd>W</kbd> Wholesalers</div>
+                        <div class="shortcut-item"><kbd>Alt</kbd> + <kbd>C</kbd> Customers</div>
+                        <div class="shortcut-item"><kbd>Alt</kbd> + <kbd>B</kbd> Purchase</div>
+                        <div class="shortcut-item"><kbd>Alt</kbd> + <kbd>S</kbd> Sales</div>
+                        <div class="shortcut-item"><kbd>Alt</kbd> + <kbd>R</kbd> Reports</div>
+                    </div>
+                    <h6 class="mt-3">Actions</h6>
+                    <div class="shortcut-list">
+                        <div class="shortcut-item"><kbd>/</kbd> Focus Search</div>
+                        <div class="shortcut-item"><kbd>Esc</kbd> Close Modal</div>
+                        <div class="shortcut-item"><kbd>?</kbd> Show Shortcuts</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-container position-fixed top-0 end-0 p-3">
+        <div id="toastNotification" class="toast" role="alert">
+            <div class="toast-header">
+                <strong class="me-auto" id="toastTitle">Notification</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+            </div>
+            <div class="toast-body" id="toastMessage"></div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+
+    <!-- Firebase SDK v10.7.1 - Modular -->
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+        import { getDatabase, ref, set, get, push, update, remove, onValue, child } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js';
+        import { getStorage, ref as storageRef, uploadBytes, getDownloadURL } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-storage.js';
+
+        // Firebase Configuration
+      // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyDRDEe1298vA_KteOvt45Gv989PxTMnVkU",
+  authDomain: "royal-80ca5.firebaseapp.com",
+  projectId: "royal-80ca5",
+  storageBucket: "royal-80ca5.firebasestorage.app",
+  messagingSenderId: "421510562584",
+  appId: "1:421510562584:web:c7b8f81c48f5ceecb0946d",
+  measurementId: "G-4Q1MQ2YGN4"
+};
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const database = getDatabase(app);
+        const storageInstance = getStorage(app);
+
+        // Make Firebase functions available globally
+        window.firebaseDB = database;
+        window.firebaseRef = ref;
+        window.firebaseSet = set;
+        window.firebaseGet = get;
+        window.firebasePush = push;
+        window.firebaseUpdate = update;
+        window.firebaseRemove = remove;
+        window.firebaseOnValue = onValue;
+        window.firebaseChild = child;
+        window.firebaseStorageInstance = storageInstance;
+        window.firebaseStorageRef = storageRef;
+        window.firebaseUploadBytes = uploadBytes;
+        window.firebaseGetDownloadURL = getDownloadURL;
+        window.firebaseInitialized = true;
+
+        console.log('Firebase v10.7.1 initialized successfully!');
+
+        // Trigger app initialization after Firebase is ready
+        if (window.initializeApp) {
+            window.initializeApp();
+        }
+    </script>
+
+    <!-- Custom JS -->
+    <script src="app.js?v=2"></script>
+</body>
+
+</html>
